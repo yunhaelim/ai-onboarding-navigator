@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="AI 기반 신입 온보딩 업무 안내 시스템 프로토타입"
+  />
+  <title>AI Onboarding Navigator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-copy-block">
+        <div class="product-tag">
+          <span></span>
+          Enterprise Onboarding OS
+        </div>
+        <p class="eyebrow">AI Onboarding Navigator</p>
+        <h1 id="pageTitle">신입의 질문을 업무 실행 경로로 바꾸는 AI 내비게이터</h1>
+        <p class="hero-copy">
+          문서 링크만 던지는 FAQ가 아니라 담당자, 승인 흐름, 정책 근거, 다음 액션까지
+          한 번에 연결합니다. 반복 문의는 자동으로 운영 개선 큐에 쌓입니다.
+        </p>
+        <div class="hero-actions" aria-label="추천 질문">
+          <button type="button" data-question="휴가 신청 어떻게 하나요?">휴가 신청</button>
+          <button type="button" data-question="법인카드는 어디서 신청하나요?">법인카드</button>
+          <button type="button" data-question="프로젝트 투입 전에 무엇을 확인해야 하나요?">프로젝트 투입</button>
+          <button type="button" class="secondary-button" data-question="노트북이랑 계정 권한은 언제 받을 수 있나요?">장비·계정</button>
+        </div>
+      </div>
+
+      <aside class="command-card" aria-label="오늘의 온보딩 운영 현황">
+        <div class="command-header">
+          <span>Today</span>
+          <strong>Onboarding Desk</strong>
+        </div>
+        <div class="command-metric">
+          <strong>18</strong>
+          <span>신규 입사자 질문</span>
+        </div>
+        <div class="command-bars">
+          <div><span style="width: 78%"></span></div>
+          <div><span style="width: 52%"></span></div>
+          <div><span style="width: 34%"></span></div>
+        </div>
+        <p>HR, Finance, IT, PMO 지식을 하나의 답변 흐름으로 라우팅</p>
+      </aside>
+    </section>
+
+    <section class="workspace-grid" aria-label="AI 온보딩 프로토타입">
+      <section class="panel chat-panel" aria-labelledby="chatTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Live Assistant</p>
+            <h2 id="chatTitle">업무 안내 콘솔</h2>
+          </div>
+          <span class="status">Source-aware Prototype</span>
+        </div>
+
+        <div class="context-strip" aria-label="연동된 지식 소스">
+          <span>HR Guide</span>
+          <span>Finance Rulebook</span>
+          <span>ITSM</span>
+          <span>Project Playbook</span>
+        </div>
+
+        <div id="chatLog" class="chat-log" aria-live="polite">
+          <div class="message bot">
+            <strong>AI Navigator</strong>
+            <p>궁금한 업무를 질문하면 담당부서, 근거 문서, 실행 순서, 예상 처리 시간을 함께 정리합니다.</p>
+          </div>
+        </div>
+
+        <form class="chat-input" id="questionForm">
+          <label class="sr-only" for="questionInput">온보딩 질문</label>
+          <input
+            id="questionInput"
+            type="text"
+            placeholder="예: 노트북이랑 계정 권한은 언제 받을 수 있나요?"
+            autocomplete="off"
+          />
+          <button type="submit">분석</button>
+        </form>
+      </section>
+
+      <aside class="side-stack" aria-label="운영 지표와 개선 큐">
+        <section class="panel compact-panel">
+          <p class="eyebrow">Operational Signals</p>
+          <h2>반복 문의를 개선 데이터로</h2>
+          <div class="signal-list">
+            <article>
+              <span>오늘 질문</span>
+              <strong id="questionCount">0</strong>
+            </article>
+            <article>
+              <span>FAQ 후보</span>
+              <strong id="faqCount">0</strong>
+            </article>
+            <article>
+              <span>평균 신뢰도</span>
+              <strong id="confidenceScore">-</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel compact-panel">
+          <p class="eyebrow">Knowledge Routing</p>
+          <h2>답변 생성 흐름</h2>
+          <div class="routing-list">
+            <div><b>1</b><span>질문 의도와 긴급도 분류</span></div>
+            <div><b>2</b><span>정책 문서와 업무 시스템 매칭</span></div>
+            <div><b>3</b><span>담당부서, SLA, 다음 액션 추천</span></div>
+            <div><b>4</b><span>미해결 질문을 운영 개선 큐로 전환</span></div>
+          </div>
+        </section>
+
+        <section class="panel compact-panel">
+          <p class="eyebrow">Improvement Queue</p>
+          <h2>문서 공백 후보</h2>
+          <ul class="queue-list" id="queueList">
+            <li>질문을 입력하면 문서 공백 후보가 자동으로 쌓입니다.</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="panel roadmap" aria-labelledby="roadmapTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Real Workflow Expansion</p>
+          <h2 id="roadmapTitle">실무 적용 시나리오</h2>
+        </div>
+        <p>신입 개인의 편의가 아니라 HR·IT·재무·PMO의 반복 업무를 줄이는 운영 시스템으로 확장합니다.</p>
+      </div>
+      <div class="roadmap-grid">
+        <article>
+          <span>01</span>
+          <h3>입사 D-3 체크</h3>
+          <p>장비, 계정, 보안 교육, 사전 문서를 자동 점검하고 누락 항목을 담당 부서에 알립니다.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>정책 근거 답변</h3>
+          <p>답변마다 문서 위치와 최신 업데이트 기준을 함께 노출해 신뢰도를 높입니다.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>반복 문의 리포트</h3>
+          <p>가장 많이 묻는 질문과 미응답 영역을 월간 운영 리포트로 전환합니다.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>업무 시스템 연동</h3>
+          <p>HRIS, ITSM, 비용 정산, 프로젝트 관리 도구로 바로 이동하는 실행 버튼을 제공합니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
